@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafaiel Basem — Cybersecurity</title>
+<meta name="description" content="Rafaiel Basem — Associate Cyber Security Officer at BEDE, Kuwait. Penetration testing, application security, applied cryptography and security engineering.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rafaiel Basem — Cybersecurity">
+<meta property="og:description" content="Associate Cyber Security Officer at BEDE. Penetration testing, application security and applied cryptography. Projects, credentials and contact.">
+<meta property="og:url" content="https://aegisecc.github.io/">
+<meta property="og:image" content="https://aegisecc.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f1c;
+    --bg-raise:#0d1424;
+    --panel:#111a2c;
+    --panel-2:#0e1626;
+    --border:#20304a;
+    --border-soft:#182338;
+    --text:#dce6f2;
+    --muted:#7a8ca8;
+    --muted-2:#54627a;
+    --sec:#3ecf8e;   /* security — nominal green */
+    --sys:#5b9df9;   /* systems/infra — blue */
+    --cx:#f2b84b;    /* customer-facing — amber */
+    --crit:#f2545b;  /* rare, availability pulse */
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --sidebar-w: 272px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  a{color:inherit;}
+  ::selection{background:var(--sec); color:#04140c;}
+
+  /* ---------- Background texture: faint grid ---------- */
+  .grid-bg{
+    position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* ---------- Layout shell ---------- */
+  .shell{
+    position:relative; z-index:1;
+    display:grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    min-height:100vh;
+  }
+
+  /* ---------- Sidebar (desktop) ---------- */
+  .sidebar{
+    position:sticky; top:0; height:100vh;
+    border-right:1px solid var(--border-soft);
+    background:var(--bg-raise);
+    padding:28px 24px;
+    display:flex; flex-direction:column; gap:28px;
+    overflow-y:auto;
+  }
+  .brand .mark{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    letter-spacing:.04em;
+  }
+  .brand .dot{
+    width:7px; height:7px; border-radius:50%; background:var(--sec);
+    box-shadow:0 0 0 3px rgba(62,207,142,0.15);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 0 0 3px rgba(62,207,142,0.15);}
+    50%{ box-shadow:0 0 0 6px rgba(62,207,142,0.06);}
+  }
+  .brand h1{
+    font-size:20px; margin:12px 0 2px; letter-spacing:-0.01em;
+    font-weight:700;
+  }
+  .brand p{
+    margin:0; color:var(--muted); font-size:13px; font-family:var(--mono);
+  }
+
+  nav.side-nav{ display:flex; flex-direction:column; gap:2px; }
+  nav.side-nav a{
+    text-decoration:none; color:var(--muted);
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.03em;
+    padding:9px 10px; border-radius:6px;
+    border-left:2px solid transparent;
+    transition: color .15s ease, background .15s ease, border-color .15s ease;
+    display:flex; align-items:center; gap:9px;
+  }
+  nav.side-nav a .idx{ color:var(--muted-2); }
+  nav.side-nav a:hover{ color:var(--text); background:rgba(255,255,255,0.03); }
+  nav.side-nav a.active{
+    color:var(--sec); border-left-color:var(--sec);
+    background:rgba(62,207,142,0.06);
+  }
+  nav.side-nav a.active .idx{ color:var(--sec); }
+
+  .side-foot{ margin-top:auto; display:flex; flex-direction:column; gap:14px; }
+  .uptime{
+    font-family:var(--mono); font-size:11px; color:var(--muted-2);
+    border:1px solid var(--border-soft); border-radius:8px; padding:10px 12px;
+    background:var(--panel-2);
+  }
+  .uptime .label{ color:var(--muted); display:block; margin-bottom:4px; }
+  .uptime .val{ color:var(--sec); font-size:13px; }
+  .side-links{ display:flex; gap:14px; font-family:var(--mono); font-size:11px; }
+  .side-links a{ color:var(--muted); text-decoration:none; border-bottom:1px dotted var(--muted-2); }
+  .side-links a:hover{ color:var(--sec); border-color:var(--sec); }
+
+  /* ---------- Mobile top bar ---------- */
+  .topbar, .topbar-nav{ display:none; }
+
+  /* ---------- Main content ---------- */
+  main{ min-width:0; }
+  section{
+    padding:88px 56px;
+    border-bottom:1px solid var(--border-soft);
+    max-width:920px;
+  }
+  section:last-of-type{ border-bottom:none; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--muted-2);
+    margin:0 0 10px;
+  }
+  h2.sec-title{
+    font-size:28px; margin:0 0 28px; font-weight:700; letter-spacing:-0.01em;
+  }
+  p.lede{ color:var(--muted); max-width:62ch; font-size:15.5px; }
+
+  /* ---------- Hero / STATUS ---------- */
+  #status{ padding-top:64px; }
+  .term{
+    font-family:var(--mono); font-size:14px; color:var(--sec);
+    background:var(--panel-2); border:1px solid var(--border-soft);
+    border-radius:10px; padding:18px 20px; margin-bottom:32px;
+    min-height:118px;
+    white-space:pre-wrap;
+  }
+  .term .prompt{ color:var(--muted-2); }
+  .term .out{ color:var(--text); }
+  .cursor{ display:inline-block; width:7px; height:15px; background:var(--sec); margin-left:2px; vertical-align:-2px; animation: blink 1s step-end infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .hero-body{ opacity:0; transform:translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+  .hero-body.revealed{ opacity:1; transform:translateY(0); }
+  .hero-body h1{ font-size:40px; line-height:1.15; margin:0 0 14px; letter-spacing:-0.015em; }
+  .hero-body h1 .accent{ color:var(--sec); }
+  .hero-summary{ color:var(--muted); font-size:16px; max-width:60ch; margin-bottom:26px; }
+
+  .status-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
+  .status-chip{
+    font-family:var(--mono); font-size:12px; color:var(--text);
+    border:1px solid var(--border); border-radius:999px;
+    padding:6px 12px; display:flex; align-items:center; gap:7px;
+    background:var(--panel);
+  }
+  .status-chip .dot{ width:6px; height:6px; border-radius:50%; background:var(--sec); }
+
+  /* ---------- Experience / LOG ---------- */
+  .filters{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px; }
+  .filter-btn{
+    font-family:var(--mono); font-size:12px; color:var(--muted);
+    background:transparent; border:1px solid var(--border); border-radius:999px;
+    padding:7px 14px; cursor:pointer; transition:.15s ease;
+  }
+  .filter-btn:hover{ color:var(--text); border-color:var(--muted); }
+  .filter-btn.active{ color:#04140c; background:var(--sec); border-color:var(--sec); }
+
+  .ticket{
+    border:1px solid var(--border-soft); border-radius:10px;
+    background:var(--panel-2); margin-bottom:14px; overflow:hidden;
+    transition: border-color .15s ease;
+  }
+  .ticket:hover{ border-color:var(--border); }
+  .ticket-head{
+    display:flex; align-items:flex-start; justify-content:space-between; gap:16px;
+    padding:18px 20px; cursor:pointer; user-select:none;
+  }
+  .ticket-head:focus-visible{ outline:2px solid var(--sec); outline-offset:-2px; }
+  .th-left{ display:flex; gap:14px; align-items:flex-start; min-width:0; }
+  .tk-id{ font-family:var(--mono); font-size:11px; color:var(--muted-2); padding-top:3px; white-space:nowrap; }
+  .tk-titles{ min-width:0; }
+  .tk-role{ font-weight:600; font-size:15.5px; }
+  .tk-org{ color:var(--muted); font-size:13.5px; margin-top:2px; }
+  .th-right{ display:flex; flex-direction:column; align-items:flex-end; gap:8px; flex-shrink:0; }
+  .tk-date{ font-family:var(--mono); font-size:11.5px; color:var(--muted-2); white-space:nowrap; }
+  .tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.03em;
+    padding:3px 9px; border-radius:999px; white-space:nowrap;
+  }
+  .tag.sec{ color:var(--sec); background:rgba(62,207,142,0.1); border:1px solid rgba(62,207,142,0.3); }
+  .tag.sys{ color:var(--sys); background:rgba(91,157,249,0.1); border:1px solid rgba(91,157,249,0.3); }
+  .tag.cx{ color:var(--cx); background:rgba(242,184,75,0.1); border:1px solid rgba(242,184,75,0.3); }
+
+  .chev{ transition: transform .2s ease; color:var(--muted-2); flex-shrink:0; margin-top:3px; }
+  .ticket[data-open="true"] .chev{ transform:rotate(180deg); }
+
+  .ticket-body{
+    max-height:0; overflow:hidden; transition: max-height .28s ease;
+  }
+  .ticket-body-inner{ padding:0 20px 20px 20px; }
+  .ticket-body-inner ul{ margin:0; padding-left:18px; color:var(--muted); font-size:14px; }
+  .ticket-body-inner li{ margin-bottom:7px; }
+  .ticket-body-inner li::marker{ color:var(--muted-2); }
+
+  /* ---------- Capabilities ---------- */
+  .cap-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .cap-card{
+    border:1px solid var(--border-soft); border-radius:10px; background:var(--panel-2);
+    padding:18px 20px;
+  }
+  .cap-card h3{
+    font-size:12px; font-family:var(--mono); letter-spacing:.03em; margin:0 0 12px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .cap-card h3 .sw{ width:7px; height:7px; border-radius:50%; }
+  .chips{ display:flex; flex-wrap:wrap; gap:7px; }
+  .chip{
+    font-size:12.5px; padding:5px 11px; border-radius:6px;
+    background:var(--panel); border:1px solid var(--border-soft); color:var(--text);
+  }
+
+  /* ---------- Certifications ---------- */
+  .cert-row{
+    display:flex; justify-content:space-between; align-items:flex-start; gap:16px;
+    padding:13px 4px; border-bottom:1px solid var(--border-soft);
+    transition: background .15s ease;
+  }
+  .cert-row:hover{ background:rgba(255,255,255,0.02); }
+  .cert-row:last-child{ border-bottom:none; }
+  .cert-title{ font-size:14.5px; font-weight:500; line-height:1.4; }
+  .cert-title a{ color:var(--sec); text-decoration:none; border-bottom:1px dotted var(--sec); }
+  .cert-title a:hover{ opacity:0.8; }
+  .cert-issuer{ color:var(--muted); font-size:12.5px; margin-top:2px; }
+  .cert-date{ font-family:var(--mono); font-size:11.5px; color:var(--muted-2); white-space:nowrap; padding-top:2px; flex-shrink:0; }
+
+  /* ---------- Education timeline ---------- */
+  .timeline{ position:relative; padding-left:26px; }
+  .timeline::before{
+    content:''; position:absolute; left:5px; top:6px; bottom:6px; width:1px;
+    background:var(--border);
+  }
+  .tl-item{ position:relative; padding-bottom:30px; }
+  .tl-item:last-child{ padding-bottom:0; }
+  .tl-item::before{
+    content:''; position:absolute; left:-26px; top:5px; width:9px; height:9px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--sec);
+  }
+  .tl-date{ font-family:var(--mono); font-size:11.5px; color:var(--muted-2); }
+  .tl-inst{ font-weight:600; font-size:15px; margin:4px 0 2px; }
+  .tl-deg{ color:var(--muted); font-size:14px; }
+
+  /* ---------- Extracurricular ---------- */
+  .extra-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:32px; }
+  .vol-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px; }
+  .vol-list li{
+    font-size:14px; color:var(--muted); padding-left:18px; position:relative;
+  }
+  .vol-list li::before{
+    content:''; position:absolute; left:0; top:7px; width:5px; height:5px;
+    background:var(--sec); border-radius:1px;
+  }
+  .lang-row{ display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border-soft); font-size:14px; }
+  .lang-row:last-child{ border-bottom:none; }
+  .lang-level{ font-family:var(--mono); font-size:11px; color:var(--sec); }
+
+  /* ---------- Contact ---------- */
+  .contact-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:32px; }
+  .contact-card{
+    border:1px solid var(--border-soft); background:var(--panel-2); border-radius:10px;
+    padding:18px 20px; display:flex; flex-direction:column; gap:6px;
+  }
+  .contact-card .label{ font-family:var(--mono); font-size:11px; color:var(--muted-2); }
+  .contact-card .value{ font-size:15px; font-weight:500; }
+  .copy-btn{
+    align-self:flex-start; margin-top:6px; font-family:var(--mono); font-size:11px;
+    color:var(--sec); background:transparent; border:1px solid rgba(62,207,142,0.35);
+    border-radius:999px; padding:5px 12px; cursor:pointer; transition:.15s ease;
+  }
+  .copy-btn:hover{ background:rgba(62,207,142,0.1); }
+
+  .ref-note{
+    border:1px dashed var(--border); border-radius:10px; padding:16px 18px;
+    color:var(--muted); font-size:13.5px; margin-bottom:8px;
+  }
+  .ref-names{ font-family:var(--mono); font-size:12px; color:var(--muted-2); margin-top:8px; line-height:1.9; }
+
+  footer{
+    padding:32px 56px 60px; color:var(--muted-2); font-family:var(--mono); font-size:11.5px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 880px){
+    .shell{ grid-template-columns:1fr; }
+    .sidebar{ display:none; }
+    .topbar{
+      display:flex; position:sticky; top:0; z-index:5;
+      background:rgba(10,15,28,0.92); backdrop-filter:blur(6px);
+      border-bottom:1px solid var(--border-soft);
+      padding:14px 18px; align-items:center; justify-content:space-between;
+    }
+    .topbar .brand-mini{ display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:13px; font-weight:600; }
+    .topbar .brand-mini .dot{ width:6px; height:6px; border-radius:50%; background:var(--sec); }
+    .topbar-nav{
+      display:flex; gap:16px; overflow-x:auto; padding:0 18px 12px;
+      font-family:var(--mono); font-size:11.5px;
+      -webkit-overflow-scrolling:touch;
+    }
+    .topbar-nav a{ color:var(--muted); text-decoration:none; white-space:nowrap; padding-bottom:4px; border-bottom:2px solid transparent; }
+    .topbar-nav a.active{ color:var(--sec); border-color:var(--sec); }
+    .topbar-wrap{ position:sticky; top:0; z-index:5; background:var(--bg-raise); border-bottom:1px solid var(--border-soft); }
+
+    section{ padding:52px 20px; max-width:100%; }
+    .hero-body h1{ font-size:30px; }
+    .cap-grid{ grid-template-columns:1fr; }
+    .extra-grid{ grid-template-columns:1fr; gap:28px; }
+    .contact-grid{ grid-template-columns:1fr; }
+    .ticket-head{ flex-direction:column; gap:10px; }
+    .th-right{ align-items:flex-start; flex-direction:row; gap:10px; }
+    footer{ padding:24px 20px 48px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="topbar-wrap">
+  <div class="topbar">
+    <div class="brand-mini"><span class="dot"></span> RAFAIEL BASEM</div>
+    <span style="font-family:var(--mono); font-size:10.5px; color:var(--muted-2);">CYBERSECURITY</span>
+  </div>
+  <nav class="topbar-nav" id="mobileNav">
+    <a href="#status">status</a>
+    <a href="#log">log</a>
+    <a href="#capabilities">capabilities</a>
+    <a href="#projects">projects</a>
+    <a href="#certifications">certs</a>
+    <a href="#education">education</a>
+    <a href="#extra">extra</a>
+    <a href="#contact">contact</a>
+  </nav>
+</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark"><span class="dot"></span> SYSTEM ONLINE</span>
+      <h1>Rafaiel Basem</h1>
+      <p>Associate Cyber Security Officer @ BEDE</p>
+    </div>
+
+    <nav class="side-nav" id="desktopNav">
+      <a href="#status"><span class="idx">01</span> Status</a>
+      <a href="#log"><span class="idx">02</span> Incident Log</a>
+      <a href="#capabilities"><span class="idx">03</span> Capabilities</a>
+      <a href="#projects"><span class="idx">04</span> Projects</a>
+      <a href="#certifications"><span class="idx">05</span> Certifications</a>
+      <a href="#education"><span class="idx">06</span> Education</a>
+      <a href="#extra"><span class="idx">07</span> Extracurricular</a>
+      <a href="#contact"><span class="idx">08</span> Contact</a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="uptime">
+        <span class="label">TIME IN CYBERSECURITY</span>
+        <span class="val" id="uptimeVal">calculating…</span>
+      </div>
+      <div class="side-links">
+        <a href="mailto:rafaielbasem@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/rafaiel-basem-965339268" target="_blank" rel="noopener" id="linkedinLink">LinkedIn</a>
+        <a href="https://github.com/aegisecc" target="_blank" rel="noopener" id="githubLink">GitHub</a>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section id="status">
+      <div class="term" id="term" aria-live="polite"></div>
+
+      <div class="hero-body" id="heroBody">
+        <div class="status-row">
+          <span class="status-chip"><span class="dot"></span> Associate Cyber Security Officer @ BEDE</span>
+          <span class="status-chip">Kuwait</span>
+        </div>
+        <h1>Building <span class="accent">and securing</span> systems,<br>one line at a time.</h1>
+        <p class="hero-summary">
+          Associate Cyber Security Officer at BEDE, a Kuwaiti fintech, where I run the security function end to end
+          as the company's sole security professional — from penetration testing to defence, policy and incident
+          response. BSc (Hons) Computer Science (Cyber Security) from APU and De Montfort University, with a software
+          engineering diploma behind it, an award-winning final-year project, and a set of open-source security tools
+          I build and maintain.
+        </p>
+      </div>
+    </section>
+
+    <section id="log">
+      <p class="eyebrow">02 / Incident Log</p>
+      <h2 class="sec-title">Work experience</h2>
+      <p class="lede" style="margin-bottom:24px;">Seven roles, filed by domain. Click any entry to expand the full record.</p>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="all">All (7)</button>
+        <button class="filter-btn" data-filter="sec">Security (2)</button>
+        <button class="filter-btn" data-filter="sys">IT &amp; Systems (2)</button>
+        <button class="filter-btn" data-filter="cx">Customer-facing (3)</button>
+      </div>
+
+      <div id="ticketList">
+
+        <article class="ticket" data-cat="sec" data-open="true">
+          <div class="ticket-head" tabindex="0" role="button" aria-expanded="true">
+            <div class="th-left">
+              <span class="tk-id">TCK-01</span>
+              <div class="tk-titles">
+                <div class="tk-role">Associate Cyber Security Officer</div>
+                <div class="tk-org">BEDE · Kuwait City · Full-time, on-site</div>
+              </div>
+            </div>
+            <div class="th-right">
+              <span class="tk-date">Nov 2026 – Present</span>
+              <span class="tag sec">SECURITY</span>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <ul>
+                <li>Sole cybersecurity professional at a Kuwaiti fintech, owning the security function end to end.</li>
+                <li>Plan and run penetration tests against the company's applications and infrastructure.</li>
+                <li>Harden systems and track findings through to remediation.</li>
+                <li>Write and maintain security policies, standards and awareness material.</li>
+                <li>Handle security monitoring and incident response.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="ticket" data-cat="sec" data-open="false">
+          <div class="ticket-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="th-left">
+              <span class="tk-id">TCK-02</span>
+              <div class="tk-titles">
+                <div class="tk-role">Cybersecurity Intern — Enterprise Risk Management</div>
+                <div class="tk-org">Zain Kuwait</div>
+              </div>
+            </div>
+            <div class="th-right">
+              <span class="tk-date">May 2025 – Sep 2025</span>
+              <span class="tag sec">SECURITY</span>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <ul>
+                <li>Worked hands-on with Certificate Authority (CA) processes and the digital certificate lifecycle.</li>
+                <li>Assisted in log management and analysis — flagging anomalies and feeding findings into risk assessments.</li>
+                <li>Researched applications of AI in cybersecurity, with a focus on threat detection and predictive risk modeling.</li>
+                <li>Studied and documented attack types including phishing, DDoS, ransomware, and insider threats.</li>
+                <li>Took part in penetration testing simulations, learning core tools and methodology for vulnerability identification.</li>
+                <li>Supported the team's risk assessment and mitigation planning across enterprise IT infrastructure.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="ticket" data-cat="sys" data-open="false">
+          <div class="ticket-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="th-left">
+              <span class="tk-id">TCK-03</span>
+              <div class="tk-titles">
+                <div class="tk-role">IT Operations Intern</div>
+                <div class="tk-org">Asia Pacific University of Technology &amp; Innovation</div>
+              </div>
+            </div>
+            <div class="th-right">
+              <span class="tk-date">May 2025 – Sep 2025</span>
+              <span class="tag sys">SYSTEMS</span>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <ul>
+                <li>Resolved 50+ hardware and software tickets per week for staff and students.</li>
+                <li>Built proficiency in server and VM administration using VMware and Hyper-V, on Windows Server.</li>
+                <li>Improved software installation efficiency by 35% through streamlined deployment steps.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="ticket" data-cat="sys" data-open="false">
+          <div class="ticket-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="th-left">
+              <span class="tk-id">TCK-04</span>
+              <div class="tk-titles">
+                <div class="tk-role">Technical Assistant — Hardware Board Member</div>
+                <div class="tk-org">Asia Pacific University of Technology &amp; Innovation</div>
+              </div>
+            </div>
+            <div class="th-right">
+              <span class="tk-date">May 2025 – Sep 2025</span>
+              <span class="tag sys">SYSTEMS</span>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <ul>
+                <li>Provided technical support and troubleshooting for students, staff and lecturers across APspace and MS Suite.</li>
+                <li>Worked daily with Cobalt, DeepFreeze, EasyMP, iProjection, SnipeIT, WinPE and Clonezilla; used BIOS/POST for routine diagnostics.</li>
+                <li>Repaired and maintained PCs, AIOs, laptops and monitors, and helped procure hardware parts for inventory.</li>
+                <li>Co-led a new batch of Technical Assistants — onboarding, delegating, and guiding them through complex repairs.</li>
+                <li>Maintained documentation of configurations, issues and resolutions, and contributed to functional/QA analysis.</li>
+                <li>Ran network cabling (conduiting) safely and installed SQL and other software for incoming students.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="ticket" data-cat="cx" data-open="false">
+          <div class="ticket-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="th-left">
+              <span class="tk-id">TCK-05</span>
+              <div class="tk-titles">
+                <div class="tk-role">Student Ambassador</div>
+                <div class="tk-org">ReSkills</div>
+              </div>
+            </div>
+            <div class="th-right">
+              <span class="tk-date">Jun 2025 – Jul 2026</span>
+              <span class="tag cx">OUTREACH</span>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <ul>
+                <li>Promoted ReSkills programs to prospective students, contributing to enrollment and community growth.</li>
+                <li>Guided prospective learners through course options and helped with their decision-making.</li>
+                <li>Coordinated outreach with the ReSkills team and tracked referral outcomes via social and word-of-mouth channels.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="ticket" data-cat="cx" data-open="false">
+          <div class="ticket-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="th-left">
+              <span class="tk-id">TCK-06</span>
+              <div class="tk-titles">
+                <div class="tk-role">Car Rental Agent</div>
+                <div class="tk-org">Rental Agency</div>
+              </div>
+            </div>
+            <div class="th-right">
+              <span class="tk-date">Aug 2024 – Sep 2025</span>
+              <span class="tag cx">CUSTOMER</span>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <ul>
+                <li>Handled customer complaints and delivered vehicles promptly, keeping satisfaction high.</li>
+                <li>Provided attentive, detail-oriented service across the rental process.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="ticket" data-cat="cx" data-open="false">
+          <div class="ticket-head" tabindex="0" role="button" aria-expanded="false">
+            <div class="th-left">
+              <span class="tk-id">TCK-07</span>
+              <div class="tk-titles">
+                <div class="tk-role">Intern — Cashier, Home &amp; Sales Departments</div>
+                <div class="tk-org">Sultan Centre</div>
+              </div>
+            </div>
+            <div class="th-right">
+              <span class="tk-date">May 2019 – Jun 2019</span>
+              <span class="tag cx">CUSTOMER</span>
+            </div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-body-inner">
+              <ul>
+                <li>Introduced a post-sale feedback check-in that raised customer satisfaction by 10%.</li>
+                <li>Resolved customer queries with step-by-step solutions across three departments.</li>
+                <li>Collaborated with the team to consistently hit target results.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="capabilities">
+      <p class="eyebrow">03 / Capabilities</p>
+      <h2 class="sec-title">What I work with</h2>
+
+      <div class="cap-grid">
+        <div class="cap-card">
+          <h3><span class="sw" style="background:var(--sec);"></span> SECURITY &amp; RISK</h3>
+          <div class="chips">
+            <span class="chip">CA / PKI lifecycle</span>
+            <span class="chip">Log analysis</span>
+            <span class="chip">Anomaly detection</span>
+            <span class="chip">Risk assessment</span>
+            <span class="chip">Threat documentation</span>
+            <span class="chip">Penetration testing</span>
+            <span class="chip">Application security</span>
+            <span class="chip">Applied cryptography</span>
+            <span class="chip">Incident response</span>
+            <span class="chip">Security policy</span>
+          </div>
+        </div>
+        <div class="cap-card">
+          <h3><span class="sw" style="background:var(--sys);"></span> SYSTEMS &amp; INFRASTRUCTURE</h3>
+          <div class="chips">
+            <span class="chip">VMware</span>
+            <span class="chip">Hyper-V</span>
+            <span class="chip">Windows Server</span>
+            <span class="chip">SQL</span>
+            <span class="chip">BIOS / POST diagnostics</span>
+            <span class="chip">Hardware repair</span>
+          </div>
+        </div>
+        <div class="cap-card">
+          <h3><span class="sw" style="background:var(--cx);"></span> TOOLS &amp; PLATFORMS</h3>
+          <div class="chips">
+            <span class="chip">SnipeIT</span>
+            <span class="chip">Clonezilla</span>
+            <span class="chip">DeepFreeze</span>
+            <span class="chip">WinPE</span>
+            <span class="chip">Microsoft Suite</span>
+            <span class="chip">Google Workspace</span>
+          </div>
+        </div>
+        <div class="cap-card">
+          <h3><span class="sw" style="background:var(--muted);"></span> WORKING STYLE</h3>
+          <div class="chips">
+            <span class="chip">Clear communication</span>
+            <span class="chip">Problem-solving</span>
+            <span class="chip">Teamwork</span>
+            <span class="chip">Time management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <p class="eyebrow">04 / Projects</p>
+      <h2 class="sec-title">Selected work</h2>
+      <p class="lede" style="margin-bottom:24px;">Pulled from <a href="https://github.com/aegisecc" target="_blank" rel="noopener" style="color:var(--sec); border-bottom:1px dotted var(--sec); text-decoration:none;">github.com/aegisecc</a> — award-winning final-year project first, then my open-source security tools.</p>
+
+      <!-- Featured: FYP -->
+      <div class="cap-card" style="margin-bottom:14px;">
+        <h3><span class="sw" style="background:var(--sec);"></span> FEATURED — FINAL YEAR PROJECT</h3>
+        <div class="tk-role" style="margin-bottom:6px;">ATSP — Arabic Text Steganography Forensics Platform</div>
+        <p style="margin:0 0 14px; font-size:14px; color:var(--text); line-height:1.6;">
+          A forensic-grade platform for detecting and curating hidden data embedded in Arabic-script text — built to
+          address a gap confirmed by 34 surveyed cybersecurity practitioners, who rated existing tools just 2.71/5 on
+          Arabic content. Runs <strong>8 parallel detection engines</strong> (zero-width Unicode, Kashida manipulation,
+          diacritic anomalies, homoglyphs, entropy analysis and more) into a single weighted threat score, alongside
+          AES-256-GCM encryption, a GradientBoosting ML classifier, and automated forensic reporting.
+          <strong>100% black-box test pass rate</strong>, SUS score of <strong>79.5 (Excellent)</strong>. Recognized
+          with <strong>2nd place, Best Cybersecurity Innovation</strong> at APU's FYP Showcase 2026.
+        </p>
+        <div class="chips" style="margin-bottom:12px;">
+          <span class="chip">Python</span>
+          <span class="chip">HTML/JS</span>
+          <span class="chip">Docker</span>
+          <span class="chip">AES-256-GCM</span>
+          <span class="chip">ML classification</span>
+          <span class="chip">Award-winning</span>
+        </div>
+        <a href="https://atsp-production.up.railway.app" target="_blank" rel="noopener" class="copy-btn" style="text-decoration:none; display:inline-block;">Live demo ↗</a>
+        <a href="https://github.com/aegisecc/ATSP_FYP" target="_blank" rel="noopener" class="copy-btn" style="text-decoration:none; display:inline-block;">View repo ↗</a>
+      </div>
+
+      <!-- Security tools -->
+      <div class="cap-card" style="margin-bottom:14px;">
+        <h3><span class="sw" style="background:var(--sec);"></span> OPEN-SOURCE SECURITY TOOLS</h3>
+        <div id="secTools">
+          <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/zk-vault" target="_blank" rel="noopener">ZK Vault ↗</a></div><div class="cert-issuer">Zero-knowledge password manager — the server only ever stores ciphertext; Web Crypto in the browser, plus a standalone Android app</div></div><span class="cert-date">TypeScript · Node</span></div>
+          <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/entchat" target="_blank" rel="noopener">EntChat ↗</a></div><div class="cert-issuer">End-to-end encrypted enterprise chat — X3DH and Double Ratchet over libsodium, with a threat model and an Android client</div></div><span class="cert-date">Node · Kotlin</span></div>
+          <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/sentinel-ids" target="_blank" rel="noopener">SentinelIDS ↗</a></div><div class="cert-issuer">Log-based intrusion detection — Sigma rules over Elastic Common Schema, alerting and reports, with an Android companion</div></div><span class="cert-date">Python · Elastic</span></div>
+          <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/phishing-detector" target="_blank" rel="noopener">Phish Detector ↗</a></div><div class="cert-issuer">ML phishing URL detection — XGBoost model, hardened Flask API and a Manifest V3 browser extension that blocks risky pages</div></div><span class="cert-date">Python · ML</span></div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.03em; margin:22px 0 10px;">UNIVERSITY COURSEWORK</h3>
+      <!-- Other repos -->
+      <div id="repoList">
+        <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/Astro" target="_blank" rel="noopener">Astro ↗</a></div><div class="cert-issuer">Gamified productivity hub — tasks, habit streaks, focus timer, mood tracking, XP &amp; leaderboards</div></div><span class="cert-date">JS · Firebase</span></div>
+        <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/OOPJ-HMS-G4" target="_blank" rel="noopener">OOPJ-HMS-G4 ↗</a></div><div class="cert-issuer">Java Swing hall management app — admin panel, staff/user management, appointment scheduling</div></div><span class="cert-date">Java</span></div>
+        <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/OODJ" target="_blank" rel="noopener">OODJ ↗</a></div><div class="cert-issuer">Java Swing wedding hall management system — bookings, staff, maintenance, feedback, receipts</div></div><span class="cert-date">Java · Maven</span></div>
+        <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/WDT-Page" target="_blank" rel="noopener">WDT-Page ↗</a></div><div class="cert-issuer">Multi-page storefront concept ("Grownet") — product listings, login form, carousel</div></div><span class="cert-date">HTML/CSS/JS</span></div>
+        <div class="cert-row"><div><div class="cert-title"><a href="https://github.com/aegisecc/WDT-Assignment" target="_blank" rel="noopener">WDT-Assignment ↗</a></div><div class="cert-issuer">Workforce management system — hashed-password login, employee CRUD, admin dashboard</div></div><span class="cert-date">PHP · MySQL</span></div>
+      </div>
+
+      <p style="margin-top:18px; font-size:13px; color:var(--muted-2); font-style:italic;">Plus the CTF run and this site itself — see Extracurricular below. </p>
+    </section>
+
+    <section id="certifications">
+      <p class="eyebrow">05 / Certifications</p>
+      <h2 class="sec-title">Credentials</h2>
+      <p class="lede" style="margin-bottom:24px;">50 logged credentials, filed by category. Cybersecurity shown first.</p>
+
+      <div class="filters" id="certTabs">
+        <button class="filter-btn active" data-certcat="sec">Cybersecurity (12)</button>
+        <button class="filter-btn" data-certcat="cloud">Cloud &amp; Infra (3)</button>
+        <button class="filter-btn" data-certcat="prog">Programming (4)</button>
+        <button class="filter-btn" data-certcat="ai">AI (8)</button>
+        <button class="filter-btn" data-certcat="prod">Productivity (5)</button>
+        <button class="filter-btn" data-certcat="soft">Soft Skills (10)</button>
+        <button class="filter-btn" data-certcat="extra">Extracurricular (5)</button>
+        <button class="filter-btn" data-certcat="award">Awards (1)</button>
+        <button class="filter-btn" data-certcat="intern">Internship (2)</button>
+      </div>
+
+      <div id="certList">
+
+        <!-- Cybersecurity -->
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">ELITE Live SOC Module — Certificate of Achievement (50 lab hrs, ESOL)</div><div class="cert-issuer">TF ELITE / EDUST Malaysia</div></div><span class="cert-date">Aug 2024</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² Certified in Cybersecurity (CC) — Course Pre-Assessment</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">18 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² CC — Domain 1: Security Principles</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">18 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² CC — Domain 2: Incident Response, BC &amp; DR Concepts</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">22 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² CC — Domain 3: Access Control Concepts</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">22 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² CC — Domain 4: Network Security</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">23 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² CC — Domain 5: Security Operations</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">29 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² CC — Course Conclusion &amp; Final Assessment</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">3 Aug 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">(ISC)² Certified in Cybersecurity (CC) — Completion Certificate</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">3 Aug 2025</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">ISC2 Candidate Badge</div><div class="cert-issuer">ISC2</div></div><span class="cert-date">—</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title"><a href="https://courses.redteamleaders.com/exam-completion/b4c8cc057eb49ec1" target="_blank" rel="noopener">Certified LLM Security Professional (CLLMSP) ↗</a></div><div class="cert-issuer">Red Team Leaders</div></div><span class="cert-date">16 Jun 2026</span></div>
+        <div class="cert-row" data-certcat="sec"><div><div class="cert-title">Identifying and Mitigating Cyber Threats in Real Time</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">28 Mar 2025</span></div>
+
+        <!-- Cloud & Infrastructure -->
+        <div class="cert-row" data-certcat="cloud" style="display:none;"><div><div class="cert-title"><a href="https://www.credly.com/go/TmriAnYV" target="_blank" rel="noopener">AWS Academy Graduate — Cloud Architecting (60 hrs) ↗</a></div><div class="cert-issuer">AWS Academy / Credly</div></div><span class="cert-date">24 Feb 2026</span></div>
+        <div class="cert-row" data-certcat="cloud" style="display:none;"><div><div class="cert-title">Red Hat System Administration I (RH124) — Certificate of Attendance</div><div class="cert-issuer">Red Hat Academy / APIIT</div></div><span class="cert-date">5 Feb 2025</span></div>
+        <div class="cert-row" data-certcat="cloud" style="display:none;"><div><div class="cert-title">Cloud Computing Essentials: Unlocking Scalability &amp; Efficiency</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">4 Apr 2025</span></div>
+
+        <!-- Programming -->
+        <div class="cert-row" data-certcat="prog" style="display:none;"><div><div class="cert-title">Mastering the Fundamentals of Java Programming</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">3 Apr 2025</span></div>
+        <div class="cert-row" data-certcat="prog" style="display:none;"><div><div class="cert-title">C++ Foundations: Learn to Code Through Practice</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">6 Jun 2025</span></div>
+        <div class="cert-row" data-certcat="prog" style="display:none;"><div><div class="cert-title">Explore Practical Programming with Go Language</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">31 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="prog" style="display:none;"><div><div class="cert-title">Smart CSS Design: Build Beautiful, Responsive UI with AI Tools</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">22 Jul 2025</span></div>
+
+        <!-- AI -->
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">Build Real AI-Powered Apps Using Just Prompts, No Code Required</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">2 Jun 2025</span></div>
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">Essential Free AI Tools to Boost Your Business Writing</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">11 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">Mastering AI at Work: Boost Productivity with ChatGPT &amp; Gemini</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">11 Aug 2025</span></div>
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">Gen AI Masterclass Series 1: Introduction to ChatGPT &amp; AI Fundamentals</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">7 Aug 2025</span></div>
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">Gen AI Masterclass Series 4: Integrating ChatGPT with Canva AI &amp; Excel</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">28 Aug 2025</span></div>
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">Digital Communication and AI Hallucination: What to Trust and What to Fix</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">4 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">Reimagining Product Management in the Age of AI</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">30 Nov 2025</span></div>
+        <div class="cert-row" data-certcat="ai" style="display:none;"><div><div class="cert-title">AI vs Human: The Future of Financial Decision Making</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">8 Aug 2025</span></div>
+
+        <!-- Productivity -->
+        <div class="cert-row" data-certcat="prod" style="display:none;"><div><div class="cert-title">Confluence Fundamentals Badge</div><div class="cert-issuer">Atlassian University</div></div><span class="cert-date">29 Sep 2023</span></div>
+        <div class="cert-row" data-certcat="prod" style="display:none;"><div><div class="cert-title">Jira Fundamentals Badge</div><div class="cert-issuer">Atlassian University</div></div><span class="cert-date">29 Sep 2023</span></div>
+        <div class="cert-row" data-certcat="prod" style="display:none;"><div><div class="cert-title">Canva Mastery: Design Smarter with AI-Powered Tools</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">17 Apr 2025</span></div>
+        <div class="cert-row" data-certcat="prod" style="display:none;"><div><div class="cert-title">Visualize Data and Build Insightful Reports with Power BI</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">3 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="prod" style="display:none;"><div><div class="cert-title">Microsoft Dynamics 365 Essentials for Startups</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">25 Jul 2025</span></div>
+
+        <!-- Soft Skills -->
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Stress Management for a Calm and Focused Mind</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">6 Mar 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Enhance Your Communication Skills by Understanding Personalities</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">11 Mar 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Mastering Effective Communication for Stronger Connections</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">1 Apr 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Turning Rejection into Growth, Resilience, and Success</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">6 Apr 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Bridging Minds: Cultivating a Culture of Collaboration in Education</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">16 Jun 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Effective Problem Solving Using NLP Techniques</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">23 Jun 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Write Better, Speak Better in English</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">1 Aug 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Self-Development Through Deep Work</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">6 Aug 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Experience Is Everything</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">30 Jul 2025</span></div>
+        <div class="cert-row" data-certcat="soft" style="display:none;"><div><div class="cert-title">Leading with Authenticity and Values</div><div class="cert-issuer">Online Course</div></div><span class="cert-date">16 Jul 2025</span></div>
+
+        <!-- Extracurricular & Recognition -->
+        <div class="cert-row" data-certcat="extra" style="display:none;"><div><div class="cert-title">Capture The Flag — Pragyan'25</div><div class="cert-issuer">Dept. of Management Studies, NIT Trichy</div></div><span class="cert-date">2025</span></div>
+        <div class="cert-row" data-certcat="extra" style="display:none;"><div><div class="cert-title">Certificate of Appreciation — Empowering the Community: First Aid for Real Life Situations in the Age of AI</div><div class="cert-issuer">RESQBOT Team</div></div><span class="cert-date">6 Dec 2025</span></div>
+        <div class="cert-row" data-certcat="extra" style="display:none;"><div><div class="cert-title">Certificate of Appreciation — Managing the MindCare Webinar</div><div class="cert-issuer">MindCare Team</div></div><span class="cert-date">17 Dec 2025</span></div>
+        <div class="cert-row" data-certcat="extra" style="display:none;"><div><div class="cert-title">Certificate of Honour — Gotta Type Fast (Co-Leader)</div><div class="cert-issuer">School of General Studies</div></div><span class="cert-date">23 Nov 2022</span></div>
+        <div class="cert-row" data-certcat="extra" style="display:none;"><div><div class="cert-title">Technical Assistant Attachment Programme</div><div class="cert-issuer">APU Technology Services</div></div><span class="cert-date">Mar 2023 – Oct 2024</span></div>
+
+        <!-- Awards -->
+        <div class="cert-row" data-certcat="award" style="display:none;"><div><div class="cert-title">Certificate of Achievement — 2nd Place, Best Cybersecurity Innovation (FYP Showcase 2026)</div><div class="cert-issuer">Asia Pacific University, School of Computing/Technology</div></div><span class="cert-date">9 Jun 2026</span></div>
+
+        <!-- Internship -->
+        <div class="cert-row" data-certcat="intern" style="display:none;"><div><div class="cert-title">Internship Completion Letter — Enterprise Risk Management</div><div class="cert-issuer">Zain Telecommunications, Kuwait</div></div><span class="cert-date">15 Sep 2025</span></div>
+        <div class="cert-row" data-certcat="intern" style="display:none;"><div><div class="cert-title">Internship Certificate — Enterprise Risk Management (16 weeks)</div><div class="cert-issuer">Zain Telecommunications, Kuwait</div></div><span class="cert-date">14 Sep 2025</span></div>
+
+      </div>
+    </section>
+
+    <section id="education">
+      <p class="eyebrow">06 / Education</p>
+      <h2 class="sec-title">Academic record</h2>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Jul 2024 – Jun 2026</div>
+          <div class="tl-inst">Asia Pacific University of Technology &amp; Innovation · De Montfort University (dual degree)</div>
+          <div class="tl-deg">BSc (Hons) Computer Science, specialism in Cyber Security</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Apr 2022 – Apr 2024</div>
+          <div class="tl-inst">Asia Pacific University of Technology &amp; Innovation</div>
+          <div class="tl-deg">Diploma in Software Engineering</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Sep 2012 – Aug 2019</div>
+          <div class="tl-inst">Cambridge English School</div>
+          <div class="tl-deg">IGCSE curriculum</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="extra">
+      <p class="eyebrow">07 / Extracurricular</p>
+      <h2 class="sec-title">Outside the ticket queue</h2>
+
+      <div class="extra-grid">
+        <div>
+          <h3 style="font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.03em; margin-bottom:14px;">VOLUNTEERING</h3>
+          <ul class="vol-list">
+            <li>Capture The Flag — Pragyan'25 — competed with Team Stealth Scripters, hosted by NIT Trichy's Dept. of Management Studies.</li>
+            <li>Breast Cancer Support Day — raised awareness and supported program logistics.</li>
+            <li>Enterprise Day — assisted local entrepreneurs, gaining practical business exposure.</li>
+            <li>Annual Beach Clean Up — contributed to environmental protection efforts.</li>
+            <li>CC1 Student Event — co-hosted and coordinated vendors for 100+ attendees.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-family:var(--mono); font-size:12px; color:var(--muted); letter-spacing:.03em; margin-bottom:14px;">LANGUAGES</h3>
+          <div class="lang-row"><span>English</span><span class="lang-level">FULL PROFESSIONAL</span></div>
+          <div class="lang-row"><span>Arabic</span><span class="lang-level">NATIVE / BILINGUAL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <p class="eyebrow">08 / Contact</p>
+      <h2 class="sec-title">Open a channel</h2>
+      <p class="lede" style="margin-bottom:28px;">Happy to talk security, collaborations or the projects above.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <span class="label">EMAIL</span>
+          <span class="value">rafaielbasem@gmail.com</span>
+          <button class="copy-btn" data-copy="rafaielbasem@gmail.com">Copy address</button>
+        </div>
+        <div class="contact-card">
+          <span class="label">LINKEDIN</span>
+          <span class="value"><a href="https://www.linkedin.com/in/rafaiel-basem-965339268" target="_blank" rel="noopener" style="color:var(--sec); text-decoration:none; border-bottom:1px dotted var(--sec);">rafaiel-basem ↗</a></span>
+          <button class="copy-btn" data-copy="https://www.linkedin.com/in/rafaiel-basem-965339268">Copy link</button>
+        </div>
+        <div class="contact-card">
+          <span class="label">GITHUB</span>
+          <span class="value"><a href="https://github.com/aegisecc" target="_blank" rel="noopener" style="color:var(--sec); text-decoration:none; border-bottom:1px dotted var(--sec);">aegisecc ↗</a></span>
+          <button class="copy-btn" data-copy="https://github.com/aegisecc">Copy link</button>
+        </div>
+        <div class="contact-card">
+          <span class="label">CERTIFICATE DRIVE</span>
+          <span class="value"><a href="https://drive.google.com/drive/folders/1cDwSZR4jHnjG4IAkNC44bVaK3AXGLthp" target="_blank" rel="noopener" style="color:var(--sec); text-decoration:none; border-bottom:1px dotted var(--sec);">View full archive ↗</a></span>
+          <button class="copy-btn" data-copy="https://drive.google.com/drive/folders/1cDwSZR4jHnjG4IAkNC44bVaK3AXGLthp">Copy link</button>
+        </div>
+      </div>
+
+      <div class="ref-note">
+        References available on request — I've kept their direct contact details off a public page out of respect for their privacy.
+        <div class="ref-names">
+          Conrad Romuald Pereira — Business Lecturer, APU<br>
+          Saadiyah Hosseny — Helpdesk &amp; IT Administrator, APU<br>
+          Dr. Kohila Malar Kalesamy — Senior Lecturer / Academic Leader, APU<br>
+          Faisal AlAli — Enterprise Risk Management Manager, Zain Kuwait<br>
+          Meshal AlHuwaidi — Security Operations &amp; Access Manager, Zain Kuwait<br>
+          Yousef AlRushaidan — Information Security Specialist, Zain Kuwait<br>
+          Shahad AlSenan — Employer Brand &amp; Talent Experience Analyst, Zain Kuwait
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      RAFAIEL BASEM · KUWAIT · BUILT FOR DESKTOP AND MOBILE · <span id="year"></span>
+    </footer>
+  </main>
+</div>
+
+<script>
+  // ---------- Boot / typing sequence ----------
+  const term = document.getElementById('term');
+  const heroBody = document.getElementById('heroBody');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const lines = [
+    { p: '> whoami', o: 'rafaiel_basem' },
+    { p: '> role', o: 'associate cyber security officer @ bede' },
+    { p: '> focus', o: 'pentesting · appsec · applied cryptography' }
+  ];
+
+  function typeLine(target, text, speed){
+    return new Promise(resolve => {
+      let i = 0;
+      const timer = setInterval(() => {
+        target.textContent += text[i];
+        i++;
+        if(i >= text.length){ clearInterval(timer); resolve(); }
+      }, speed);
+    });
+  }
+
+  async function boot(){
+    if(reducedMotion){
+      term.innerHTML = lines.map(l => `<span class="prompt">${l.p}</span>\n<span class="out">${l.o}</span>`).join('\n');
+      heroBody.classList.add('revealed');
+      return;
+    }
+    for(const line of lines){
+      const pEl = document.createElement('div');
+      const promptSpan = document.createElement('span');
+      promptSpan.className = 'prompt';
+      pEl.appendChild(promptSpan);
+      term.appendChild(pEl);
+      await typeLine(promptSpan, line.p, 22);
+      await new Promise(r => setTimeout(r, 120));
+
+      const oEl = document.createElement('div');
+      const outSpan = document.createElement('span');
+      outSpan.className = 'out';
+      oEl.appendChild(outSpan);
+      term.appendChild(oEl);
+      await typeLine(outSpan, line.o, 14);
+      await new Promise(r => setTimeout(r, 220));
+    }
+    const cursor = document.createElement('span');
+    cursor.className = 'cursor';
+    term.appendChild(cursor);
+    heroBody.classList.add('revealed');
+  }
+  boot();
+
+  // ---------- Scroll-spy nav ----------
+  const sections = document.querySelectorAll('main section');
+  const desktopLinks = document.querySelectorAll('#desktopNav a');
+  const mobileLinks = document.querySelectorAll('#mobileNav a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const id = entry.target.getAttribute('id');
+        [...desktopLinks, ...mobileLinks].forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px', threshold: 0 });
+
+  sections.forEach(sec => observer.observe(sec));
+
+  // ---------- Ticket expand/collapse ----------
+  document.querySelectorAll('.ticket-head').forEach(head => {
+    const ticket = head.closest('.ticket');
+    const body = ticket.querySelector('.ticket-body');
+
+    function setState(open){
+      ticket.setAttribute('data-open', open);
+      head.setAttribute('aria-expanded', open);
+      body.style.maxHeight = open ? body.scrollHeight + 'px' : '0px';
+    }
+    setState(ticket.getAttribute('data-open') === 'true');
+
+    head.addEventListener('click', () => setState(ticket.getAttribute('data-open') !== 'true'));
+    head.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' || e.key === ' '){
+        e.preventDefault();
+        setState(ticket.getAttribute('data-open') !== 'true');
+      }
+    });
+  });
+  // Recalculate open ticket height after fonts/layout settle
+  window.addEventListener('load', () => {
+    document.querySelectorAll('.ticket[data-open="true"] .ticket-body').forEach(b => {
+      b.style.maxHeight = b.scrollHeight + 'px';
+    });
+  });
+
+  // ---------- Filters ----------
+  const filterBtns = document.querySelectorAll('#filters .filter-btn');
+  const tickets = document.querySelectorAll('.ticket');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.getAttribute('data-filter');
+      tickets.forEach(t => {
+        const show = (f === 'all' || t.getAttribute('data-cat') === f);
+        t.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // ---------- Certification category tabs ----------
+  const certTabBtns = document.querySelectorAll('#certTabs .filter-btn');
+  const certRows = document.querySelectorAll('.cert-row');
+  certTabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      certTabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.getAttribute('data-certcat');
+      certRows.forEach(row => {
+        row.style.display = (row.getAttribute('data-certcat') === cat) ? '' : 'none';
+      });
+    });
+  });
+
+  // ---------- Copy to clipboard ----------
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const val = btn.getAttribute('data-copy');
+      try{
+        await navigator.clipboard.writeText(val);
+        const original = btn.textContent;
+        btn.textContent = 'Copied ✓';
+        setTimeout(() => btn.textContent = original, 1600);
+      }catch(e){
+        btn.textContent = val;
+      }
+    });
+  });
+
+  // ---------- Uptime ticker ----------
+  const startDate = new Date('2025-05-01T00:00:00');
+  const uptimeVal = document.getElementById('uptimeVal');
+  function updateUptime(){
+    const now = new Date();
+    let diff = Math.max(0, now - startDate) / 1000;
+    const days = Math.floor(diff / 86400); diff -= days * 86400;
+    const hours = Math.floor(diff / 3600); diff -= hours * 3600;
+    const mins = Math.floor(diff / 60); diff -= mins * 60;
+    const secs = Math.floor(diff);
+    uptimeVal.textContent = `${days}d ${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+  }
+  updateUptime();
+  setInterval(updateUptime, 1000);
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
